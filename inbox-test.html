@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Birthday inbox test</title>
+<style>body{background:#160e2c;color:#fff4e6;font:17px/1.55 system-ui;max-width:32rem;margin:10vh auto;padding:20px}button{font:inherit;font-weight:600;border:0;border-radius:10px;background:#e4bb78;padding:12px 18px;color:#241133;cursor:pointer}button:disabled{opacity:.5}</style>
+<h1>Birthday inbox test</h1>
+<p id="status">Could not load the inbox. Check that config.js is alongside this file.</p>
+<form method="post" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="Birthday wish inbox test">
+<input type="hidden" name="message" value="Test submission from the birthday website.">
+<button disabled>Send test via FormSubmit</button>
+</form>
+<p>This sends one fixed test message. Complete any verification shown in the new tab. No birthday details or letter text are included.</p>
+<script src="./config.js?v=inbox-test-1"></script>
+<script>
+const inbox=String(window.BIRTHDAY_CONFIG?.replyEmail||'').trim();
+const statusText=document.getElementById('status');
+if(location.protocol!=='https:')statusText.textContent='Open this test on your published HTTPS site.';
+else if(/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(inbox)){
+ document.forms[0].action='https://formsubmit.co/'+inbox;
+ statusText.textContent='Using '+inbox.slice(0,2)+'…@'+inbox.split('@')[1]+' from config.js.';
+ document.querySelector('button').disabled=false;
+}
+</script></html>
