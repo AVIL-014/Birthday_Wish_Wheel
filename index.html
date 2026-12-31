@@ -1,0 +1,117 @@
+<!doctype html><html lang="en" class="gift-view intro-pending"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>100 Birthday Wishes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=stable-4">
+</head><body>
+
+<div class="opening" id="opening" hidden aria-label="Birthday surprise opening">
+  <div class="opening-stars" aria-hidden="true"></div>
+  <div class="opening-content">
+    <div class="opening-eyebrow">✦ &nbsp; A LITTLE BIRTHDAY SURPRISE &nbsp; ✦</div>
+    <div class="clock-scene" aria-hidden="true">
+      <div class="clock-halo"></div><div class="clock-face"><div class="clock-numbers n12">12</div><div class="clock-numbers n3">3</div><div class="clock-numbers n6">6</div><div class="clock-numbers n9">9</div>
+        <div class="clock-hand clock-hour"></div><div class="clock-hand clock-minute"></div><div class="clock-hand clock-second"></div><div class="clock-pin"></div>
+      </div>
+    </div>
+    <div class="time-journey" id="timeJourney" hidden aria-label="Years passed since birth">
+      <div class="journey-overline">A JOURNEY THROUGH TIME</div>
+      <div class="journey-timeline" aria-hidden="true"><div class="journey-line"></div><div class="journey-pips" id="journeyPips"></div></div>
+      <div class="journey-years"><span id="journeyFrom"></span><span class="journey-number" id="journeyNumber">0</span><span id="journeyTo"></span></div>
+      <div class="journey-caption" id="journeyCaption"></div>
+    </div>
+    <h1 class="opening-title">Some moments deserve<br><em>a little magic.</em></h1>
+    <p class="opening-subtitle" id="openingSubtitle">And today is one of them.</p>
+  </div>
+</div>
+<audio id="birthdayAudio" src="birthday-tune.mp3" preload="auto" loop></audio>
+<main class="stage" id="stage">
+  <canvas id="cv" role="img" aria-label="An animated wheel of 100 birthday wishes that ends with fireworks, balloons and confetti"></canvas>
+  <div class="hint">Tap or click anywhere for fireworks</div>
+  <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" title="Play birthday music">♫ Play music</button>
+  <div class="mobile-readout" id="mobileReadout" aria-label="The current birthday wish">
+    <div class="mobile-kicker" aria-label="A hundred wishes for your brightest year yet">
+      <svg viewBox="0 0 330 92" role="presentation" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="birthdayArcOne" d="M 12 62 Q 165 8 318 62" />
+          <path id="birthdayArcTwo" d="M 20 83 Q 165 38 310 83" />
+        </defs>
+        <text class="arc-main"><textPath href="#birthdayArcOne" startOffset="50%" text-anchor="middle">A HUNDRED WISHES</textPath></text>
+        <text class="arc-sub"><textPath href="#birthdayArcTwo" startOffset="50%" text-anchor="middle">FOR YOUR BRIGHTEST YEAR YET</textPath></text>
+      </svg>
+    </div>
+    <div class="mobile-phrase" id="mobilePhrase" aria-live="polite" aria-atomic="true">Happy Birthday!</div>
+    <div class="mobile-counter" id="mobileCounter"></div>
+    <div class="mobile-name" id="mobileName"></div>
+  </div>
+<section class="finale-section" id="finaleSection" hidden aria-label="Birthday finale">
+  <div class="finale-inner">
+    <div class="finale-note" id="finaleNote" hidden>
+      <div class="finale-label">FOR ALL THE SMILES STILL TO COME</div>
+      <p id="finaleMessage"></p>
+    </div>
+    <div class="finale-actions">
+      <button type="button" class="wish-open" id="openWish"><span class="action-icon" aria-hidden="true">✦</span><span class="action-label">Make a wish</span></button>
+      <button type="button" class="keepsake-button letter-revisit" id="readLetterAgain"><svg class="action-icon icon-envelope" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span class="action-label">Read the letter again</span></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- A single, non-romantic handwritten letter. The original wheel and finale remain intact underneath. -->
+<div class="birthday-letter-overlay" id="birthdayLetter" hidden>
+  <section class="birthday-letter-scene" role="dialog" aria-modal="true" aria-labelledby="letterTitle" tabindex="-1">
+    <div class="birthday-letter-envelope" aria-hidden="true"><span class="birthday-letter-envelope-back"></span><span class="birthday-letter-envelope-peek"></span><span class="birthday-letter-folded" aria-hidden="true"><span></span></span><span class="birthday-letter-envelope-flap"></span><span class="birthday-letter-envelope-front"></span><span class="birthday-letter-envelope-seal">✦</span></div>
+    <article class="birthday-letter-paper" id="letterPaper" tabindex="0" aria-label="Your handwritten birthday letter">
+      <div class="birthday-letter-decor" aria-hidden="true">✿ <span>✧</span> ❀</div>
+      <div class="birthday-letter-overline">A LITTLE NOTE FOR YOUR BIRTHDAY</div>
+      <h2 class="birthday-letter-title" id="letterTitle">Dear friend,</h2>
+      <div class="birthday-letter-rule" aria-hidden="true"><span></span>✦<span></span></div>
+      <div class="birthday-letter-ink" id="letterInk" aria-hidden="true"></div>
+      <div class="birthday-letter-signature" id="letterSignature"></div>
+      <div class="birthday-letter-writing-hand" id="letterWritingHand" aria-hidden="true">
+        <svg viewBox="0 0 120 132" width="84" height="100" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <!-- Pen/quill only, to avoid any uncanny hand issue. Nib tip near (16,95). -->
+          <path d="M101 14c-19 2-39 18-52 33-15 17-22 33-28 47 16-8 33-16 53-31 18-13 35-31 39-49l-12 0Z" fill="#6e3d3f"/>
+          <path d="M96 18c-9 12-20 23-32 32-16 13-31 23-46 34" stroke="#f1d8a9" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <path d="M90 20c-4 6-8 17-10 29" stroke="#f6e7c5" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+          <path d="M78 28c-4 6-9 17-12 29" stroke="#f6e7c5" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+          <path d="M66 38c-4 7-8 17-11 28" stroke="#f6e7c5" stroke-width="2.1" stroke-linecap="round" opacity=".45"/>
+          <path d="M67 47 27 88" stroke="#4f312c" stroke-width="8" stroke-linecap="round"/>
+          <path d="M67 47 27 88" stroke="#c09362" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="m21 86-7 12 12-7" fill="#2f2326"/>
+          <path d="M67 47 78 36" stroke="#e6c38b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M27 88c4-3 9-5 13-5" stroke="#f3d8b5" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+      <div class="birthday-letter-decor birthday-letter-decor-bottom" aria-hidden="true">✦ &nbsp; ❀ &nbsp; ✦</div>
+    </article>
+    <div class="birthday-letter-accessible" id="letterAccessible" aria-live="off"></div>
+
+
+    <button type="button" class="birthday-letter-return" id="closeLetter">Turn the page <span aria-hidden="true">↗</span></button>
+  </section>
+</div>
+
+<div class="wish-overlay" id="wishModal" hidden>
+  <section class="wish-dialog" role="dialog" aria-modal="true" aria-labelledby="wishTitle" tabindex="-1">
+    <button class="wish-close" id="closeWish" type="button" aria-label="Close wish form">×</button>
+    <div class="wish-ornament" aria-hidden="true">✦ ✧ ✦</div>
+    <h2 id="wishTitle">Make a wish</h2>
+    <p class="wish-mode-caption" id="wishModeCaption"></p>
+    <form id="wishForm">
+      <label for="wishText">Your wish</label>
+      <textarea id="wishText" name="message" rows="5" maxlength="1200" minlength="2" required placeholder="Write your birthday wish…"></textarea>
+      <div class="honeypot" aria-hidden="true"><label>Leave empty <input id="wishTrap" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" id="sendWish" class="wish-send">Make my wish ✨</button>
+      <div id="wishResult" class="wish-result" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+</div>
+
+<script defer src="config.js?v=mail-5"></script>
+<script defer src="app.js?v=mail-5"></script>
+
+</body></html>
