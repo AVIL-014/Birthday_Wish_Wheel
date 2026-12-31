@@ -417,39 +417,39 @@
     burst((e.clientX - r.left - r.width / 2) / (view.s * scaled), (e.clientY - r.top - r.height / 2) / (view.s * scaled), palette(rng()));
   });
 
-  // ---------- wish inbox: static-site email delivery via FormSubmit ----------
+  // ---------- wish inbox: static-site email delivery via Web3Forms ----------
   const wishModal = $('wishModal');
   const wishForm = $('wishForm');
   const wishResult = $('wishResult');
   const sendWishButton = $('sendWish');
   let wishReturnFocus = null;
-  function inboxAddress() {
-    const email = String(config.replyEmail || '').trim();
-    if (email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return email;
-    const code = String(config.replyCode || '').trim();
-    return /^[A-Za-z0-9_-]{8,200}$/.test(code) ? code : null;
+  function wishFormKey() {
+    return String(config.web3formsKey || '').trim();
   }
-  async function submitToInbox(fields) {
-    const inbox = inboxAddress();
-    if (!inbox) throw new Error('No valid inbox has been set up for this gift.');
+  async function submitToInbox(message) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 18000);
     try {
-      const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(inbox), {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {'Content-Type':'application/json', 'Accept':'application/json'},
         body: JSON.stringify({
-          ...fields, _template: 'table', _captcha: 'false',
-          _url: location.origin + location.pathname
+          access_key: wishFormKey(),
+          subject: 'Birthday wish reply',
+          from_name: 'Birthday Wish Wheel',
+          message
         }),
         signal: controller.signal
       });
-      if (!response.ok) throw new Error('The wish service returned an error. Please try again.');
-      const result = await response.json();
-      if (!result || (result.success !== true && result.success !== 'true')) {
-        throw new Error((result && result.message) || 'The wish service could not accept the message.');
+      const result = await response.json().catch(()=>null);
+      if (!response.ok || result?.success !== true) {
+        throw new Error(response.status === 429 ? 'Please wait a few minutes before retrying.' :
+          result?.message || 'The wish service could not confirm submission. Please try again later.');
       }
-      return result;
+    } catch (err) {
+      if (err.name === 'AbortError' || err.name === 'TypeError')
+        throw new Error('Delivery could not be confirmed. Check your connection and try again.');
+      throw err;
     } finally { clearTimeout(timeout); }
   }
   function openWishDialog() {
@@ -457,7 +457,7 @@
     wishModal.hidden = false;
     wishResult.textContent = '';
     wishResult.classList.remove('error');
-    const hasInbox = !!inboxAddress();
+    const hasInbox = !!wishFormKey();
     $('wishModeCaption').textContent = hasInbox ? 'Write a little wish and send it to the person who made this surprise.' : 'Make a wish for this new chapter. It stays on this page and won’t be sent.';
     sendWishButton.textContent = hasInbox ? 'Send my wish ✨' : 'Make my wish ✨';
     $('wishText').focus();
@@ -487,7 +487,7 @@
     if ($('wishTrap').value) { wishResult.textContent = 'Thank you for your wish!'; return; }
     const message = $('wishText').value.trim();
     if (message.length < 2) { wishResult.textContent = 'Please write a wish first.'; return; }
-    if (!inboxAddress()) {
+    if (!wishFormKey()) {
       wishResult.classList.remove('error');
       wishResult.textContent = 'Your wish has been made. May it find its way to you. ✨ (This wish was not sent.)';
       // Do not pretend to have emailed someone when no address was configured.
@@ -498,14 +498,13 @@
     wishResult.classList.remove('error');
     wishResult.textContent = '';
     try {
-      await submitToInbox({ name: 'Birthday wish reply', message,
-        _subject: `A birthday wish for ${person.name || 'your birthday gift'}`, _honey: '' });
+      await submitToInbox(message);
       wishResult.textContent = 'A little spark of happiness is on its way. ✨';
       wishForm.reset();
     } catch (err) {
       wishResult.classList.add('error');
       wishResult.textContent = 'Could not send your wish. ' + err.message;
-    } finally { sendWishButton.disabled = false; sendWishButton.textContent = inboxAddress() ? 'Send my wish ✨' : 'Make my wish ✨'; }
+    } finally { sendWishButton.disabled = false; sendWishButton.textContent = wishFormKey() ? 'Send my wish ✨' : 'Make my wish ✨'; }
   });
 
 

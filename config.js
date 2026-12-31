@@ -1,8 +1,8 @@
 // Edit this file only. Published values are publicly readable.
 window.BIRTHDAY_CONFIG = Object.freeze({
-  name: "Illiyeen", // Opening, wheel and {name} in the letter body.
-  letterName: "Illi", // Greeting only. Enter just the name. Blank gives "Dear friend,".
-  birthDate: "2004-01-23", // YYYY-MM-DD
+  name: "Anaf", // Opening, wheel and {name} in the letter body.
+  letterName: "Anaf", // Greeting only. Enter just the name. Blank gives "Dear friend,".
+  birthDate: "2004-04-10", // YYYY-MM-DD
   celebrationYear: 2027,   // Fixed, even when opened in future years.
 
   // This short note appears below the wheel after the letter closes.
@@ -10,16 +10,14 @@ window.BIRTHDAY_CONFIG = Object.freeze({
 
   // Edit the letter between the backticks. The greeting and signature are added separately.
   // Leave {name} as written to insert the name above. For a specific name, type it without braces.
-  letter: `A birthday is a reminder of how many stories one year can hold. I hope the next chapter brings you good health, fresh opportunities and moments worth remembering.
+  letter: `A birthday is a reminder of how many stories one year can hold. I hope the next chapter brings you good health, fresh opportunities, and moments worth remembering.
 
-May you have all the happiness in the universe, reasons to smile every day and the strength to chase every dream you hold close. 
+May you find courage when things feel uncertain, peace when life gets busy, and people who remind you how appreciated you are.
 
-Keep learning, laughing and becoming more of the person you want to be. The best parts of your story are still ahead.
+Keep learning, laughing, and becoming more of the person you want to be. The best parts of your story are still ahead.
 
-Happy Birthday, {Illi}!`,
+Happy Birthday, {name}!`,
 
-  // This address is publicly visible when published.
-  replyEmail: "sagniksaha2314@gmail.com",
-  // Optional: clear replyEmail and enter a verified FormSubmit code here.
-  replyCode: ""
+  // Web3Forms public form access key. Leave empty for local wishes.
+  web3formsKey: "d53e7ec4-3e9a-4f26-8dbb-8e9e15433dfc"
 });
