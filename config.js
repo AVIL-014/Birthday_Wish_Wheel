@@ -12,7 +12,7 @@ window.BIRTHDAY_CONFIG = Object.freeze({
   // Leave {name} as written to insert the name above. For a specific name, type it without braces.
   letter: `A birthday is a reminder of how many stories one year can hold. I hope the next chapter brings you good health, fresh opportunities, and moments worth remembering.
 
-May you find courage when things feel uncertain, peace when life gets busy and people who remind you how appreciated you are.
+May you have all the happiness in the universe, reasons to smile every day, and the strength to chase every dream you hold close.
 
 Keep learning, laughing, and becoming more of the person you want to be. The best parts of your story are still ahead.
 
